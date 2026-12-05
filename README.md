@@ -20,25 +20,21 @@ Es una aplicación estática (HTML5, CSS3 y JavaScript) que consume el API REST 
    cd frontend_RestaControl
    ```
 
-2. Levantar el backend. Por defecto escucha en el puerto `8080`; el frontend apunta a `7070`, así que hay dos opciones:
-   - arrancar el backend con la variable `PORT=7070`, o
-   - cambiar `API_BASE_URL` en `js/config.js` al puerto que use el backend.
+2. Levantar el backend en el puerto `8080` (el valor por defecto; ver su README).
 
 3. Abrir `index.html` con Live Server (por ejemplo `http://localhost:5500/index.html`) e iniciar sesión.
    El backend acepta peticiones desde cualquier `http://localhost:*` (CORS).
 
 ## Configuración
 
-La URL del backend está en un único lugar: [`js/config.js`](js/config.js).
+La URL del backend está en un único lugar: [`js/config.js`](js/config.js). Se elige según el dominio desde el que se abre la aplicación:
 
-```js
-window.APP_CONFIG = {
-    API_BASE_URL: 'http://localhost:7070',
-    // ...
-};
-```
+| Entorno | URL del API |
+|---|---|
+| `localhost` / `127.0.0.1` | `LOCAL_API_URL` (`http://localhost:8080`) |
+| Cualquier otro (GitHub Pages) | `CLOUD_API_URL` (Render) |
 
-Para apuntar a otro entorno (por ejemplo la nube) basta con cambiar `API_BASE_URL`. Todas las páginas deben cargar `config.js` antes que `auth.js`.
+Todas las páginas deben cargar `config.js` antes que `auth.js`.
 
 ## Estructura
 
