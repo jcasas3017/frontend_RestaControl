@@ -98,7 +98,7 @@
 
     async function loadEstados() {
         try {
-            const response = await fetch(API_ESTADOS);
+            const response = await fetch(API_ESTADOS, { credentials: 'include' });
             const payload = await safeJson(response);
             if (!response.ok) throw new Error(payload?.message || 'No se pudo cargar estados de mesa.');
 
@@ -296,7 +296,7 @@
 
     async function loadNextCodigoPreview() {
         try {
-            const response = await fetch(API_NEXT_CODIGO);
+            const response = await fetch(API_NEXT_CODIGO, { credentials: 'include' });
             const payload = await safeJson(response);
             if (!response.ok) throw new Error(payload?.message || 'No se pudo obtener siguiente código.');
 
