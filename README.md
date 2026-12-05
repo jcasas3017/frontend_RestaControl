@@ -27,6 +27,15 @@ Es una aplicación estática (HTML5, CSS3 y JavaScript) que consume el API REST 
 3. Abrir `index.html` con Live Server (por ejemplo `http://localhost:5500/index.html`) e iniciar sesión.
    El backend acepta peticiones desde cualquier `http://localhost:*` (CORS).
 
+## Ejecución con Docker (Nginx)
+
+```bash
+docker build -t restacontrol-frontend .
+docker run --rm -p 5500:80 restacontrol-frontend
+```
+
+Abrir `http://localhost:5500`.
+
 ## Configuración
 
 La URL del backend está en un único lugar: [`js/config.js`](js/config.js).
