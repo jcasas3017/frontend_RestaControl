@@ -5,7 +5,7 @@
    ===================================================== */
 
 const LOCAL_API_URL = 'http://localhost:8080';
-const CLOUD_API_URL = 'https://REEMPLAZAR-URL.onrender.com'; // URL del backend en Render
+const CLOUD_API_URL = 'https://restacontrol-api.onrender.com'; // URL del backend en Render
 
 const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
